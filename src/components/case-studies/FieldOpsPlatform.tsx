@@ -154,6 +154,9 @@ export default function FieldOpsPlatform() {
                         <p className="text-lg mt-4 max-w-2xl mx-auto" style={{ color: 'var(--color-text-muted)' }}>
                             A complete operations platform covering the full job lifecycle — from work order creation to invoicing — with strict role-specific experiences for every user type.
                         </p>
+                        <p className="mt-3 text-sm" style={{ color: 'var(--color-text-muted)' }}>
+                            20+ modules · Role-based access for office staff, technicians, and clients
+                        </p>
                     </div>
 
                     {/* Screenshot placeholder */}
@@ -345,20 +348,20 @@ export default function FieldOpsPlatform() {
                     </div>
 
                     {/* Metric blocks */}
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-16">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-16">
                         {[
-                            { val: '20+', label: 'Modules Built' },
-                            { val: '6+', label: 'User Roles' },
-                            { val: '30+', label: 'Dev Iterations' },
-                            { val: '1', label: 'Developer' },
-                        ].map((item, i) => (
+                            { val: '20 min', label: 'Saved creating a work order', beforeAfter: '30 → 10 min' },
+                            { val: '12 min', label: 'Saved sharing client photos', beforeAfter: '15 → 3 min' },
+                            { val: '15 min', label: 'Saved preparing a job for invoicing', beforeAfter: '20 → 5 min' },
+                        ].map((item) => (
                             <div
-                                key={i}
-                                className="metric-item p-8 rounded-2xl text-center border border-white/10"
+                                key={item.label}
+                                className="metric-item p-6 md:p-8 rounded-2xl text-center border border-white/10"
                                 style={{ backgroundColor: 'var(--color-bg-elevated)' }}
                             >
                                 <div className="text-4xl md:text-5xl font-black gradient-text mb-2">{item.val}</div>
                                 <div className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--color-text-muted)' }}>{item.label}</div>
+                                <div className="mt-3 text-sm" style={{ color: 'var(--color-text-muted)' }}>{item.beforeAfter}</div>
                             </div>
                         ))}
                     </div>
