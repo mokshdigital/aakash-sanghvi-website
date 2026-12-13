@@ -27,6 +27,12 @@ export default async function ProjectsPage() {
         .select('*')
         .order('display_order', { ascending: true });
 
+    const featuredSlugs = ['fieldops-os-enterprise-platform', 'edustation'];
+    const orderedProjects = projects && [
+        ...featuredSlugs.flatMap((slug) => projects.filter((project) => project.slug === slug)),
+        ...projects.filter((project) => !featuredSlugs.includes(project.slug)),
+    ];
+
     return (
         <div data-theme="dark" className="min-h-screen flex flex-col" style={{ backgroundColor: 'var(--color-bg)', color: 'var(--color-text)' }}>
             {/* JSON-LD Structured Data for Projects Collection */}
@@ -49,8 +55,8 @@ export default async function ProjectsPage() {
                     </div>
 
                     {/* Projects Grid with Filters */}
-                    {projects && projects.length > 0 ? (
-                        <ProjectsGrid initialProjects={projects} />
+                    {orderedProjects && orderedProjects.length > 0 ? (
+                        <ProjectsGrid initialProjects={orderedProjects} />
                     ) : (
                         <div className="py-20 text-center text-gray-500 border border-dashed border-gray-800 rounded-xl">
                             <p>Loading projects...</p>

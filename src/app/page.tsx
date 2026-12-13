@@ -87,26 +87,30 @@ export default async function HomePage() {
                         <div className="space-y-8 stagger-children">
                             <div className="space-y-6">
                                 <span className="inline-block text-xs font-medium uppercase tracking-[0.2em] gradient-text">
-                                    Product Manager & UX Strategist
+                                    Aakash Sanghvi
                                 </span>
                                 <h1 className="text-4xl md:text-5xl lg:text-6xl font-black tracking-tighter leading-[0.95]">
-                                    Building products<br />
-                                    <span className="gradient-text">people actually use.</span>
+                                    Product Owner &amp;<br />
+                                    <span className="gradient-text">Hands-On Developer</span>
                                 </h1>
                             </div>
 
                             <p className="text-lg md:text-xl font-light" style={{ color: 'var(--color-text-muted)' }}>
-                                MBA-logic. UX-driven. AI speed.
+                                I sit with the people doing the work, turn what I learn into working software, and stay involved through rollout.
                             </p>
 
-                            <div>
-                                <Link href="/work-with-me"
+                            <div className="flex flex-wrap items-center gap-4">
+                                <Link href="/projects/fieldops-os-enterprise-platform"
                                     className="inline-flex items-center gap-2 px-8 py-4 rounded-full font-semibold text-white transition-all duration-300 hover:scale-105 active:scale-95 glow"
                                     style={{ background: 'var(--gradient-accent)' }}>
-                                    Start a conversation
+                                    See how I built FieldOps OS
                                     <svg className="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                                     </svg>
+                                </Link>
+                                <Link href="/experience"
+                                    className="inline-flex items-center rounded-full border border-white/15 px-6 py-4 font-semibold text-white transition-colors hover:border-white/40">
+                                    View my experience
                                 </Link>
                             </div>
                         </div>

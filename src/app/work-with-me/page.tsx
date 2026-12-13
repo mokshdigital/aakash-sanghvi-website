@@ -3,16 +3,16 @@ import type { Metadata } from 'next';
 import { ContactPageSchema } from '@/components/JsonLd';
 
 export const metadata: Metadata = {
-    title: 'Work With Me',
-    description: 'Ready to build something great? Book a call with Aakash Sanghvi to discuss product strategy, UX design, or full-stack development for your next project.',
+    title: 'Contact',
+    description: 'Contact Aakash Sanghvi about product, software delivery, or workflow automation roles.',
     openGraph: {
-        title: 'Work With Aakash Sanghvi',
-        description: 'Book a call to discuss product strategy, UX design, or full-stack development for your next project.',
+        title: 'Contact Aakash Sanghvi',
+        description: 'Contact Aakash Sanghvi about product, software delivery, or workflow automation roles.',
         url: '/work-with-me',
     },
     twitter: {
-        title: 'Work With Aakash Sanghvi',
-        description: 'Book a call to discuss product strategy, UX design, or full-stack development.',
+        title: 'Contact Aakash Sanghvi',
+        description: 'Contact Aakash Sanghvi about product, software delivery, or workflow automation roles.',
     },
     alternates: {
         canonical: '/work-with-me',
@@ -28,46 +28,17 @@ export default function WorkWithMePage() {
             <main className="flex-grow pt-32 px-6 lg:px-12 pb-24">
                 <div className="max-w-4xl mx-auto space-y-16">
 
-                    {/* Header */}
                     <div className="text-center space-y-6">
-                        <span className="inline-block text-xs font-medium uppercase tracking-[0.2em] gradient-text">
-                            Accepting New Projects.
-                        </span>
                         <h1 className="text-4xl md:text-5xl lg:text-6xl font-black tracking-tighter leading-[1.1]">
-                            Let's build something <br />
-                            <span className="gradient-text">people actually want.</span>
+                            Contact
                         </h1>
                         <p className="text-lg md:text-xl font-light max-w-2xl mx-auto" style={{ color: 'var(--color-text-muted)' }}>
-                            Whether you need a full product strategy, a design system overhaul, or just a second pair of eyes on your roadmap — I'm ready to help.
+                            I’m open to roles in product ownership, software delivery, and workflow automation. Email is the best way to reach me.
                         </p>
-                    </div>
-
-                    {/* Calendar Container */}
-                    <div className="w-full bg-white rounded-xl overflow-hidden shadow-2xl border border-white/10 relative">
-                        {/* Loading State Skeleton (simple background) */}
-                        <div className="absolute inset-0 bg-white z-0 flex items-center justify-center text-black/20">
-                            Loading Calendar...
-                        </div>
-
-                        {/* Google Calendar Inline Embed */}
-                        <iframe
-                            src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ1j1OpwxGCVAuNV4lJDe8qItvOir5jXT6V25QDQfjtpIMwNzJh2Z2h0yEUUKU8WUbMpg6Fq-qpl?gv=true"
-                            style={{ border: 0, position: 'relative', zIndex: 10 }}
-                            width="100%"
-                            height="700"
-                            frameBorder="0"
-                            title="Book a call with Aakash Sanghvi"
-                        ></iframe>
-                    </div>
-
-                    {/* Contact Info Fallback */}
-                    <div className="text-center space-y-4 pt-8 border-t border-white/10">
-                        <p className="text-sm font-medium uppercase tracking-widest text-white/40">Or email me directly</p>
-                        <a href="mailto:connect@aakashsanghvi.com" className="text-2xl font-light hover:text-white/80 transition-colors">
-                            connect@aakashsanghvi.com
+                        <a href="mailto:aakashsanghvi2791@gmail.com" className="inline-block break-all rounded-full border border-white/15 px-5 py-3 text-lg hover:border-white/40 transition-colors">
+                            aakashsanghvi2791@gmail.com
                         </a>
                     </div>
-
                 </div>
             </main>
 

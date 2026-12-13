@@ -34,7 +34,7 @@ export default function Navigation() {
         { href: '/experience', label: 'Experience' },
         { href: '/projects', label: 'Projects' },
         { href: '/playground', label: 'Playground' },
-        { href: '/work-with-me', label: 'Work With Me' },
+        { href: '/work-with-me', label: 'Contact' },
     ];
 
     const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);

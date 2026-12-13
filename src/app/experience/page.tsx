@@ -88,7 +88,7 @@ export default function ExperiencePage() {
                                     <span className="gradient-text">Hands-on delivery.</span>
                                 </h1>
                                 <p className="max-w-2xl text-lg font-light leading-relaxed md:text-xl" style={{ color: 'var(--color-text-muted)' }}>
-                                    I connect product management, UX research, and full-stack execution to take ambiguous business problems from discovery to working software.
+                                    I lead software projects from the first conversations with users through testing and rollout, and I build the tools along the way.
                                 </p>
                             </div>
 
