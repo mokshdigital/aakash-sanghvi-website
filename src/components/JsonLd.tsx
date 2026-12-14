@@ -90,7 +90,7 @@ export function ProfilePageSchema() {
 }
 
 // CollectionPage Schema - For the projects listing page
-export function ProjectsCollectionSchema() {
+export function ProjectsCollectionSchema({ projects }: { projects: { slug: string; title: string }[] }) {
     const collectionData = {
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',
@@ -100,50 +100,12 @@ export function ProjectsCollectionSchema() {
         description: 'A collection of case studies showcasing work in Product Management, UX Design, and Full-Stack Engineering.',
         mainEntity: {
             '@type': 'ItemList',
-            itemListElement: [
-                {
-                    '@type': 'ListItem',
-                    position: 1,
-                    url: `${BASE_URL}/projects/edustation`,
-                    name: 'EduStation',
-                },
-                {
-                    '@type': 'ListItem',
-                    position: 2,
-                    url: `${BASE_URL}/projects/eduabroad-expo`,
-                    name: 'EduAbroad Expo',
-                },
-                {
-                    '@type': 'ListItem',
-                    position: 3,
-                    url: `${BASE_URL}/projects/homebudget-ai`,
-                    name: 'HomeBudget AI',
-                },
-                {
-                    '@type': 'ListItem',
-                    position: 4,
-                    url: `${BASE_URL}/projects/ucw-tutor-booking-ux-case-study`,
-                    name: 'UCW Peer Tutoring',
-                },
-                {
-                    '@type': 'ListItem',
-                    position: 5,
-                    url: `${BASE_URL}/projects/ag-fashion-hub-headless-commerce`,
-                    name: 'AG Fashion Hub',
-                },
-                {
-                    '@type': 'ListItem',
-                    position: 6,
-                    url: `${BASE_URL}/projects/express-entry-migration-nextjs`,
-                    name: 'Express Entry Immigration',
-                },
-                {
-                    '@type': 'ListItem',
-                    position: 7,
-                    url: `${BASE_URL}/projects/fieldops-os-enterprise-platform`,
-                    name: 'FieldOps OS',
-                },
-            ],
+            itemListElement: projects.map(({ slug, title }, index) => ({
+                '@type': 'ListItem',
+                position: index + 1,
+                url: `${BASE_URL}/projects/${slug}`,
+                name: title,
+            })),
         },
         author: {
             '@id': `${BASE_URL}/#person`,
@@ -153,7 +115,7 @@ export function ProjectsCollectionSchema() {
     return (
         <script
             type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionData) }}
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionData).replace(/</g, '\\u003c') }}
         />
     );
 }

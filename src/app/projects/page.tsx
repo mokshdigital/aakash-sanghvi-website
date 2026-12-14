@@ -22,21 +22,25 @@ export const metadata: Metadata = {
 
 export default async function ProjectsPage() {
     const supabase = await createClient();
+    const selectedSlugs = [
+        'fieldops-os-enterprise-platform',
+        'edustation',
+        'eduabroad-expo',
+        'ucw-tutor-booking-ux-case-study',
+    ];
     const { data: projects } = await supabase
         .from('projects')
         .select('*')
-        .order('display_order', { ascending: true });
+        .in('slug', selectedSlugs);
 
-    const featuredSlugs = ['fieldops-os-enterprise-platform', 'edustation'];
-    const orderedProjects = projects && [
-        ...featuredSlugs.flatMap((slug) => projects.filter((project) => project.slug === slug)),
-        ...projects.filter((project) => !featuredSlugs.includes(project.slug)),
-    ];
+    const orderedProjects = selectedSlugs.flatMap((slug) =>
+        (projects ?? []).filter((project) => project.slug === slug),
+    );
 
     return (
         <div data-theme="dark" className="min-h-screen flex flex-col" style={{ backgroundColor: 'var(--color-bg)', color: 'var(--color-text)' }}>
             {/* JSON-LD Structured Data for Projects Collection */}
-            <ProjectsCollectionSchema />
+            <ProjectsCollectionSchema projects={orderedProjects} />
 
             <main className="flex-grow pt-24 md:pt-32 px-6 lg:px-12 pb-16 md:pb-24">
                 <div className="max-w-6xl mx-auto space-y-16">
@@ -47,15 +51,15 @@ export default async function ProjectsPage() {
                             Portfolio
                         </span>
                         <h1 className="text-4xl md:text-5xl lg:text-6xl font-black tracking-tighter">
-                            All Projects
+                            Selected Projects
                         </h1>
                         <p className="text-lg md:text-xl font-light max-w-2xl" style={{ color: 'var(--color-text-muted)' }}>
-                            A complete archive of products shipped, systems designed, and lessons learned.
+                            Case studies in product ownership, software delivery, and user experience.
                         </p>
                     </div>
 
                     {/* Projects Grid with Filters */}
-                    {orderedProjects && orderedProjects.length > 0 ? (
+                    {orderedProjects.length > 0 ? (
                         <ProjectsGrid initialProjects={orderedProjects} />
                     ) : (
                         <div className="py-20 text-center text-gray-500 border border-dashed border-gray-800 rounded-xl">
