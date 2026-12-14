@@ -4,6 +4,7 @@ const BASE_URL = 'https://aakashsanghvi.com';
 
 // Static project slugs for sitemap generation
 const projectSlugs = [
+    'svaara-ops',
     'edustation',
     'eduabroad-expo',
     'homebudget-ai',

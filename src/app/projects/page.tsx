@@ -37,6 +37,17 @@ export default async function ProjectsPage() {
         (projects ?? []).filter((project) => project.slug === slug),
     );
 
+    // This public case is static; no project database record is needed.
+    orderedProjects.push({
+        slug: 'svaara-ops',
+        title: 'Svaara Ops',
+        role: 'Product Lead',
+        metric_value: 'Retail + Wholesale',
+        metric_description: 'One stock system, two ways to sell.',
+        category: 'Product Management',
+        tags: ['Retail Operations', 'Inventory'],
+    });
+
     return (
         <div data-theme="dark" className="min-h-screen flex flex-col" style={{ backgroundColor: 'var(--color-bg)', color: 'var(--color-text)' }}>
             {/* JSON-LD Structured Data for Projects Collection */}
